@@ -1,0 +1,559 @@
+{
+  "dataset_name": "triagepilot-eval-15",
+  "run_name": "eval-v1",
+  "model": "qwen3:4b",
+  "total_items": 15,
+  "experiment_id": "c87400d58a9618f8",
+  "experiment_url": "https://us.cloud.langfuse.com/project/cmxlcyop80gosad0k0dmn5wey/experiments/results?baseline=c87400d58a9618f8",
+  "aggregate_scores": {
+    "avg_schema_valid": 1.0,
+    "avg_severity_exact": 0.7333,
+    "avg_component_exact": 1.0,
+    "avg_target_file_exact": 1.0,
+    "avg_all_fields_exact": 0.7333
+  },
+  "items": [
+    {
+      "eval_id": "eval-15",
+      "session_id": "eval-eval-v1-eval-15",
+      "elapsed_seconds": 9.47,
+      "category": "config_build",
+      "retry_count": 0,
+      "trace_steps": [
+        "classify_and_extract(config_build, q='envLoader')",
+        "lookup_symbol(q='envLoader', ext=.ts, hits=3)",
+        "draft_issue"
+      ],
+      "symbol_hits_count": 3,
+      "issue_report": {
+        "severity": "low",
+        "component": "config",
+        "target_file": "src/config/envLoader.ts",
+        "summary": "envLoader silently sets RATE_LIMIT_MAX=0 to 100 in runtime config",
+        "rationale": "The envLoader.ts file's loadRuntimeConfig function (line 17-33) processes environment variables into RuntimeConfig. When RATE_LIMIT_MAX is set to 0, the code silently defaults to 100 instead of preserving 0. This is a config parsing quirk that affects only local testing and does not impact runtime behavior beyond the expected default value. No security or functional impact is observed, making it a low-severity issue."
+      },
+      "error": null,
+      "expected": {
+        "severity": "low",
+        "component": "config",
+        "target_file": "src/config/envLoader.ts"
+      },
+      "expected_category": "config_build",
+      "scores": {
+        "schema_valid": 1.0,
+        "severity_exact": 1.0,
+        "component_exact": 1.0,
+        "target_file_exact": 1.0,
+        "all_fields_exact": 1.0
+      },
+      "mismatches": {}
+    },
+    {
+      "eval_id": "eval-14",
+      "session_id": "eval-eval-v1-eval-14",
+      "elapsed_seconds": 10.02,
+      "category": "config_build",
+      "retry_count": 0,
+      "trace_steps": [
+        "classify_and_extract(config_build, q='parseCorsOrigins')",
+        "lookup_symbol(q='parseCorsOrigins', ext=.ts, hits=1)",
+        "draft_issue"
+      ],
+      "symbol_hits_count": 1,
+      "issue_report": {
+        "severity": "low",
+        "component": "config",
+        "target_file": "src/config/envLoader.ts",
+        "summary": "CORS_ORIGINS environment variable parsing fails due to untrimmed spaces and PORT=0 fallback to 4000",
+        "rationale": "The envLoader.ts file's parseCorsOrigins function (line 9-15) processes CORS_ORIGINS as a comma-separated string but does not trim whitespace. When setting CORS_ORIGINS='https://shop.example.com, https://admin.example.com', the space after the comma causes invalid origin matching. Additionally, PORT=0 falls back to 4000 per standard behavior, which is a non-critical edge case. This is a config parsing quirk with no impact on core functionality."
+      },
+      "error": null,
+      "expected": {
+        "severity": "medium",
+        "component": "config",
+        "target_file": "src/config/envLoader.ts"
+      },
+      "expected_category": "config_build",
+      "scores": {
+        "schema_valid": 1.0,
+        "severity_exact": 0.0,
+        "component_exact": 1.0,
+        "target_file_exact": 1.0,
+        "all_fields_exact": 0.0
+      },
+      "mismatches": {
+        "severity_exact": "expected=medium, actual=low"
+      }
+    },
+    {
+      "eval_id": "eval-13",
+      "session_id": "eval-eval-v1-eval-13",
+      "elapsed_seconds": 12.66,
+      "category": "ui_api",
+      "retry_count": 1,
+      "trace_steps": [
+        "classify_and_extract(ui_api, q='trim')",
+        "lookup_symbol(q='trim', ext=.ts, hits=0)",
+        "broaden_search(q='search')",
+        "lookup_symbol(q='search', ext=None, hits=6)",
+        "draft_issue"
+      ],
+      "symbol_hits_count": 6,
+      "issue_report": {
+        "severity": "medium",
+        "component": "search",
+        "target_file": "src/search/searchController.js",
+        "summary": "Search API fails when parsing price range filters with minPrice=0",
+        "rationale": "The bug report indicates the search API throws TypeError when processing array query params like ?q=a&q=b and treats minPrice=0 as 100 cents. The matched symbol `parsePriceRangeFilter` in `src/search/searchController.js` is directly responsible for price range parsing. This issue affects query parameter handling but does not cause data loss or security vulnerabilities. It is a non-critical edge case in search functionality."
+      },
+      "error": null,
+      "expected": {
+        "severity": "high",
+        "component": "search",
+        "target_file": "src/search/searchController.js"
+      },
+      "expected_category": "ui_api",
+      "scores": {
+        "schema_valid": 1.0,
+        "severity_exact": 0.0,
+        "component_exact": 1.0,
+        "target_file_exact": 1.0,
+        "all_fields_exact": 0.0
+      },
+      "mismatches": {
+        "severity_exact": "expected=high, actual=medium"
+      }
+    },
+    {
+      "eval_id": "eval-12",
+      "session_id": "eval-eval-v1-eval-12",
+      "elapsed_seconds": 13.17,
+      "category": "runtime_logic",
+      "retry_count": 0,
+      "trace_steps": [
+        "classify_and_extract(runtime_logic, q='catalog search')",
+        "lookup_symbol(q='catalog search', ext=.ts, hits=4)",
+        "draft_issue"
+      ],
+      "symbol_hits_count": 4,
+      "issue_report": {
+        "severity": "medium",
+        "component": "search",
+        "target_file": "src/search/catalogIndexer.ts",
+        "summary": "Search query normalization drops digits and hyphens, causing irrelevant results and poor item ranking.",
+        "rationale": "The `tokenizeSearchQuery` function in `src/search/catalogIndexer.ts` processes user queries by stripping non-alphanumeric characters, which removes digits and hyphens from queries like 'usb-c hub' and '4k monitor'. This causes these queries to match nothing and popular items to sort to the bottom, as observed in the bug report. The issue is a non-critical edge case in search logic, not affecting core functionality or security."
+      },
+      "error": null,
+      "expected": {
+        "severity": "high",
+        "component": "search",
+        "target_file": "src/search/catalogIndexer.ts"
+      },
+      "expected_category": "runtime_logic",
+      "scores": {
+        "schema_valid": 1.0,
+        "severity_exact": 0.0,
+        "component_exact": 1.0,
+        "target_file_exact": 1.0,
+        "all_fields_exact": 0.0
+      },
+      "mismatches": {
+        "severity_exact": "expected=high, actual=medium"
+      }
+    },
+    {
+      "eval_id": "eval-11",
+      "session_id": "eval-eval-v1-eval-11",
+      "elapsed_seconds": 29.01,
+      "category": "ui_api",
+      "retry_count": 0,
+      "trace_steps": [
+        "classify_and_extract(ui_api, q='CartDrawer')",
+        "lookup_symbol(q='CartDrawer', ext=.tsx, hits=5)",
+        "draft_issue"
+      ],
+      "symbol_hits_count": 5,
+      "issue_report": {
+        "severity": "low",
+        "component": "ui-cart",
+        "target_file": "src/components/CartDrawer.tsx",
+        "summary": "CartDrawer minus button allows quantity to go below 1 when quantity is 1",
+        "rationale": "The bug report describes a cosmetic UI quirk in CartDrawer where clicking minus button when quantity is 1 causes counter to go to 0 or -1. This is observed in CartDrawer.tsx (line 29-52) where handleQuantityUpdate function (line 20-27) likely handles quantity changes. The CartItem interface (line 3-8) defines item structure, and formatSubtotal (line 15-18) handles subtotal calculation. The issue is a UI quirk that doesn't affect order processing or data integrity, matching 'low' severity as it's a minor cosmetic issue."
+      },
+      "error": null,
+      "expected": {
+        "severity": "low",
+        "component": "ui-cart",
+        "target_file": "src/components/CartDrawer.tsx"
+      },
+      "expected_category": "ui_api",
+      "scores": {
+        "schema_valid": 1.0,
+        "severity_exact": 1.0,
+        "component_exact": 1.0,
+        "target_file_exact": 1.0,
+        "all_fields_exact": 1.0
+      },
+      "mismatches": {}
+    },
+    {
+      "eval_id": "eval-10",
+      "session_id": "eval-eval-v1-eval-10",
+      "elapsed_seconds": 13.43,
+      "category": "ui_api",
+      "retry_count": 0,
+      "trace_steps": [
+        "classify_and_extract(ui_api, q='CartDrawer')",
+        "lookup_symbol(q='CartDrawer', ext=.tsx, hits=5)",
+        "draft_issue"
+      ],
+      "symbol_hits_count": 5,
+      "issue_report": {
+        "severity": "medium",
+        "component": "ui-cart",
+        "target_file": "src/components/CartDrawer.tsx",
+        "summary": "CartDrawer displays stale subtotal after quantity changes due to memoization change",
+        "rationale": "The CartDrawer component (src/components/CartDrawer.tsx) uses memoization that prevents re-renders when items change, causing stale subtotal labels. The formatSubtotal function (line 15) calculates the subtotal from CartItem array, but the memoization change prevents updates when quantities change. This is a partial UI/UX defect as it affects cart display but does not impact order processing or data integrity."
+      },
+      "error": null,
+      "expected": {
+        "severity": "medium",
+        "component": "ui-cart",
+        "target_file": "src/components/CartDrawer.tsx"
+      },
+      "expected_category": "regression",
+      "scores": {
+        "schema_valid": 1.0,
+        "severity_exact": 1.0,
+        "component_exact": 1.0,
+        "target_file_exact": 1.0,
+        "all_fields_exact": 1.0
+      },
+      "mismatches": {}
+    },
+    {
+      "eval_id": "eval-09",
+      "session_id": "eval-eval-v1-eval-09",
+      "elapsed_seconds": 10.04,
+      "category": "ui_api",
+      "retry_count": 0,
+      "trace_steps": [
+        "classify_and_extract(ui_api, q='CheckoutButton')",
+        "lookup_symbol(q='CheckoutButton', ext=.tsx, hits=3)",
+        "draft_issue"
+      ],
+      "symbol_hits_count": 3,
+      "issue_report": {
+        "severity": "high",
+        "component": "ui-cart",
+        "target_file": "src/components/CheckoutButton.tsx",
+        "summary": "Double-clicking Complete Checkout button submits two concurrent orders due to lack of disabled state after successful submission",
+        "rationale": "The CheckoutButton component (src/components/CheckoutButton.tsx) lacks a disabled state after successful checkout submission. The validateCartBeforeSubmit function (line 9-14) checks cart validity but does not disable the button post-success. This allows users to click the button multiple times on slow networks, causing concurrent order submissions. No git history evidence indicates this is a regression, but the symptom matches the described behavior."
+      },
+      "error": null,
+      "expected": {
+        "severity": "high",
+        "component": "ui-cart",
+        "target_file": "src/components/CheckoutButton.tsx"
+      },
+      "expected_category": "ui_api",
+      "scores": {
+        "schema_valid": 1.0,
+        "severity_exact": 1.0,
+        "component_exact": 1.0,
+        "target_file_exact": 1.0,
+        "all_fields_exact": 1.0
+      },
+      "mismatches": {}
+    },
+    {
+      "eval_id": "eval-08",
+      "session_id": "eval-eval-v1-eval-08",
+      "elapsed_seconds": 14.77,
+      "category": "ui_api",
+      "retry_count": 1,
+      "trace_steps": [
+        "classify_and_extract(ui_api, q='OrderAPI')",
+        "lookup_symbol(q='OrderAPI', ext=.ts, hits=0)",
+        "broaden_search(q='order')",
+        "lookup_symbol(q='order', ext=None, hits=10)",
+        "draft_issue"
+      ],
+      "symbol_hits_count": 10,
+      "issue_report": {
+        "severity": "high",
+        "component": "orders",
+        "target_file": "src/orders/orderRoutes.ts",
+        "summary": "Order API route allows creating empty $0 orders and permits cancellation of shipped orders without ownership validation",
+        "rationale": "The createOrderHandler function in src/orders/orderRoutes.ts (line 15) handles order creation without validating minimum order value, allowing $0 orders. Additionally, the OrderStatus type (line 3) defines 'shipped' as a valid status, but the bug report indicates cancellation of shipped orders is permitted without ownership checks, which violates order ownership validation. This constitutes a high-severity issue as it enables broken checkout and incorrect order states."
+      },
+      "error": null,
+      "expected": {
+        "severity": "high",
+        "component": "orders",
+        "target_file": "src/orders/orderRoutes.ts"
+      },
+      "expected_category": "ui_api",
+      "scores": {
+        "schema_valid": 1.0,
+        "severity_exact": 1.0,
+        "component_exact": 1.0,
+        "target_file_exact": 1.0,
+        "all_fields_exact": 1.0
+      },
+      "mismatches": {}
+    },
+    {
+      "eval_id": "eval-07",
+      "session_id": "eval-eval-v1-eval-07",
+      "elapsed_seconds": 15.28,
+      "category": "runtime_logic",
+      "retry_count": 1,
+      "trace_steps": [
+        "classify_and_extract(runtime_logic, q='processRetryBatch')",
+        "lookup_symbol(q='processRetryBatch', ext=.ts, hits=0)",
+        "broaden_search(q='retry')",
+        "lookup_symbol(q='retry', ext=None, hits=4)",
+        "draft_issue"
+      ],
+      "symbol_hits_count": 4,
+      "issue_report": {
+        "severity": "high",
+        "component": "payments",
+        "target_file": "src/payments/retryQueue.js",
+        "summary": "Payment retry queue backoff returns 0ms on first attempt causing skipped jobs during batch processing",
+        "rationale": "The bug report indicates payment retry queue backoff returns 0ms on first attempt (attempt=0) which causes processRetryBatch to skip every other pending job when splicing during iteration. This is evidenced by the computeBackoffMs function (line 3-6) returning 0ms for attempt=0, and processRetryBatch (line 20-33) splicing pendingRetries during iteration. The issue affects payment retry functionality, which is critical for payment processing flow. Since the problem causes skipped jobs in retry queue processing, it impacts payment retry reliability and could lead to failed payments."
+      },
+      "error": null,
+      "expected": {
+        "severity": "medium",
+        "component": "payments",
+        "target_file": "src/payments/retryQueue.js"
+      },
+      "expected_category": "runtime_logic",
+      "scores": {
+        "schema_valid": 1.0,
+        "severity_exact": 0.0,
+        "component_exact": 1.0,
+        "target_file_exact": 1.0,
+        "all_fields_exact": 0.0
+      },
+      "mismatches": {
+        "severity_exact": "expected=medium, actual=high"
+      }
+    },
+    {
+      "eval_id": "eval-06",
+      "session_id": "eval-eval-v1-eval-06",
+      "elapsed_seconds": 13.7,
+      "category": "ui_api",
+      "retry_count": 0,
+      "trace_steps": [
+        "classify_and_extract(ui_api, q='stripe webhook signature')",
+        "lookup_symbol(q='stripe webhook signature', ext=.ts, hits=1)",
+        "draft_issue"
+      ],
+      "symbol_hits_count": 1,
+      "issue_report": {
+        "severity": "high",
+        "component": "payments",
+        "target_file": "src/payments/stripeWebhook.ts",
+        "summary": "Stripe webhook signature verification fails in production due to JSON key order or whitespace mismatches in raw request body",
+        "rationale": "The issue occurs in `src/payments/stripeWebhook.ts`'s `verifyWebhookSignature` function (lines 14-27) where the signature verification process is sensitive to JSON key order and whitespace differences in the raw request body. This causes production failures as Stripe webhooks require strict signature validation. The bug report specifies this is a production issue with no regression path, indicating it's a critical failure point in the payments component."
+      },
+      "error": null,
+      "expected": {
+        "severity": "high",
+        "component": "payments",
+        "target_file": "src/payments/stripeWebhook.ts"
+      },
+      "expected_category": "runtime_logic",
+      "scores": {
+        "schema_valid": 1.0,
+        "severity_exact": 1.0,
+        "component_exact": 1.0,
+        "target_file_exact": 1.0,
+        "all_fields_exact": 1.0
+      },
+      "mismatches": {}
+    },
+    {
+      "eval_id": "eval-05",
+      "session_id": "eval-eval-v1-eval-05",
+      "elapsed_seconds": 11.01,
+      "category": "runtime_logic",
+      "retry_count": 0,
+      "trace_steps": [
+        "classify_and_extract(runtime_logic, q='handleChargeRefunded')",
+        "lookup_symbol(q='handleChargeRefunded', ext=.ts, hits=1)",
+        "draft_issue"
+      ],
+      "symbol_hits_count": 1,
+      "issue_report": {
+        "severity": "critical",
+        "component": "payments",
+        "target_file": "src/payments/stripeWebhook.ts",
+        "summary": "handleChargeRefunded incorrectly adds refund amount to order ledger instead of subtracting, causing double application of refund events",
+        "rationale": "The handleChargeRefunded function in src/payments/stripeWebhook.ts (line 36-42) adds the refund amount to the order ledger balance instead of subtracting it, and applies duplicate events twice. This leads to incorrect ledger balances and potential financial discrepancies. The bug is critical as it directly impacts payment processing and ledger integrity."
+      },
+      "error": null,
+      "expected": {
+        "severity": "critical",
+        "component": "payments",
+        "target_file": "src/payments/stripeWebhook.ts"
+      },
+      "expected_category": "runtime_logic",
+      "scores": {
+        "schema_valid": 1.0,
+        "severity_exact": 1.0,
+        "component_exact": 1.0,
+        "target_file_exact": 1.0,
+        "all_fields_exact": 1.0
+      },
+      "mismatches": {}
+    },
+    {
+      "eval_id": "eval-04",
+      "session_id": "eval-eval-v1-eval-04",
+      "elapsed_seconds": 9.1,
+      "category": "runtime_logic",
+      "retry_count": 0,
+      "trace_steps": [
+        "classify_and_extract(runtime_logic, q='isSessionActive')",
+        "lookup_symbol(q='isSessionActive', ext=.ts, hits=1)",
+        "draft_issue"
+      ],
+      "symbol_hits_count": 1,
+      "issue_report": {
+        "severity": "critical",
+        "component": "auth",
+        "target_file": "src/auth/sessionStore.ts",
+        "summary": "Revoked/expired sessions remain valid due to isSessionActive ignoring expiresAt and revokeUserSession failing to delete sessions",
+        "rationale": "The isSessionActive function in src/auth/sessionStore.ts (line 22) checks session validity without considering expiresAt, allowing revoked/expired sessions to stay active. Additionally, revokeUserSession fails to delete sessions by sessionId, causing persistent valid sessions. This violates session security principles and could lead to unauthorized access."
+      },
+      "error": null,
+      "expected": {
+        "severity": "critical",
+        "component": "auth",
+        "target_file": "src/auth/sessionStore.ts"
+      },
+      "expected_category": "runtime_logic",
+      "scores": {
+        "schema_valid": 1.0,
+        "severity_exact": 1.0,
+        "component_exact": 1.0,
+        "target_file_exact": 1.0,
+        "all_fields_exact": 1.0
+      },
+      "mismatches": {}
+    },
+    {
+      "eval_id": "eval-03",
+      "session_id": "eval-eval-v1-eval-03",
+      "elapsed_seconds": 29.05,
+      "category": "regression",
+      "retry_count": 0,
+      "trace_steps": [
+        "classify_and_extract(regression, q='extractBearerToken')",
+        "inspect_git_history",
+        "lookup_symbol(q='extractBearerToken', ext=.ts, hits=1)",
+        "draft_issue"
+      ],
+      "symbol_hits_count": 1,
+      "issue_report": {
+        "severity": "medium",
+        "component": "auth",
+        "target_file": "src/auth/jwtVerifier.ts",
+        "summary": "extractBearerToken returns null for lowercase 'bearer <token>' Authorization headers after auth refactor",
+        "rationale": "The bug report states that extractBearerToken returns null for lowercase 'bearer <token>' Authorization headers. The matched symbol shows extractBearerToken is defined in src/auth/jwtVerifier.ts (line 17-27). Recent commit 962794ebeac50232d6fe273268e1e454b62b69f9 (refactor(auth): simplify Bearer header check) directly modified jwtVerifier, which is the component responsible for handling Authorization headers. This is a regression in auth handling where the case sensitivity of HTTP headers is incorrectly assumed, but it does not cause security vulnerabilities, data loss, or payment ledger corruption. It's a partial UI/UX defect affecting token extraction logic."
+      },
+      "error": null,
+      "expected": {
+        "severity": "medium",
+        "component": "auth",
+        "target_file": "src/auth/jwtVerifier.ts"
+      },
+      "expected_category": "regression",
+      "scores": {
+        "schema_valid": 1.0,
+        "severity_exact": 1.0,
+        "component_exact": 1.0,
+        "target_file_exact": 1.0,
+        "all_fields_exact": 1.0
+      },
+      "mismatches": {}
+    },
+    {
+      "eval_id": "eval-02",
+      "session_id": "eval-eval-v1-eval-02",
+      "elapsed_seconds": 23.54,
+      "category": "regression",
+      "retry_count": 0,
+      "trace_steps": [
+        "classify_and_extract(regression, q='verifyAccessToken')",
+        "inspect_git_history",
+        "lookup_symbol(q='verifyAccessToken', ext=.ts, hits=1)",
+        "draft_issue"
+      ],
+      "symbol_hits_count": 1,
+      "issue_report": {
+        "severity": "critical",
+        "component": "auth",
+        "target_file": "src/auth/jwtVerifier.ts",
+        "summary": "Expired JWT tokens no longer throw TokenExpiredError after auth refactor, causing auth bypass",
+        "rationale": "The bug report states that expired JWT access tokens still pass verifyAccessToken instead of throwing TokenExpiredError since yesterday's auth refactor commit. The recent commit 'refactor(auth): simplify Bearer header check and expiry comparison in jwtVerifier' (commit 962794ebeac50232d6fe273268e1e454b62b69f9) modified jwtVerifier.ts. The matched symbol shows verifyAccessToken is a function in src/auth/jwtVerifier.ts that handles token verification. The regression indicates that expired tokens are now accepted, which constitutes an auth bypass vulnerability as per critical severity definition (auth bypass)."
+      },
+      "error": null,
+      "expected": {
+        "severity": "critical",
+        "component": "auth",
+        "target_file": "src/auth/jwtVerifier.ts"
+      },
+      "expected_category": "regression",
+      "scores": {
+        "schema_valid": 1.0,
+        "severity_exact": 1.0,
+        "component_exact": 1.0,
+        "target_file_exact": 1.0,
+        "all_fields_exact": 1.0
+      },
+      "mismatches": {}
+    },
+    {
+      "eval_id": "eval-01",
+      "session_id": "eval-eval-v1-eval-01",
+      "elapsed_seconds": 20.02,
+      "category": "regression",
+      "retry_count": 0,
+      "trace_steps": [
+        "classify_and_extract(regression, q='promo discount')",
+        "inspect_git_history",
+        "lookup_symbol(q='promo discount', ext=.ts, hits=1)",
+        "draft_issue"
+      ],
+      "symbol_hits_count": 1,
+      "issue_report": {
+        "severity": "high",
+        "component": "orders",
+        "target_file": "src/orders/orderCalculator.ts",
+        "summary": "Promo code discount calculation error after pricing refactor causes incorrect order totals and tax calculation",
+        "rationale": "The bug report indicates that a 15% promo code subtracts more than the order subtotal, with sales tax calculated before discount. This matches the recent commit 'fix(orders): update applyPromoDiscount and tax ordering in orderCalculator' (commit ac387ce7ab03481cf09d7e355542d5b01b4c8963) which modified the orderCalculator. The matched symbol 'applyPromoDiscount' in src/orders/orderCalculator.ts (line 14) is the core function affected by this change. The issue causes incorrect order totals and tax calculation, which falls under 'high' severity as it impacts core order processing functionality."
+      },
+      "error": null,
+      "expected": {
+        "severity": "high",
+        "component": "orders",
+        "target_file": "src/orders/orderCalculator.ts"
+      },
+      "expected_category": "regression",
+      "scores": {
+        "schema_valid": 1.0,
+        "severity_exact": 1.0,
+        "component_exact": 1.0,
+        "target_file_exact": 1.0,
+        "all_fields_exact": 1.0
+      },
+      "mismatches": {}
+    }
+  ]
+}

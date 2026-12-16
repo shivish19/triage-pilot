@@ -1,0 +1,19 @@
+# Environments & Secrets
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Node / TypeScript Indexer
+node_modules/
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
+
+# Local Evaluation Outputs
+eval/.cache/

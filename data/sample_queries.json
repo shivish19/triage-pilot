@@ -1,0 +1,50 @@
+[
+  {
+    "id": "q-01",
+    "title": "Regression: Promo discount inflated after recent commit",
+    "bug_report": "After the recent pricing refactor commit, applying a 15% promo code subtracts way more than the order subtotal and tax seems calculated before the discount.",
+    "expected_category": "regression",
+    "expected_component": "orders",
+    "expected_target_file": "src/orders/orderCalculator.ts"
+  },
+  {
+    "id": "q-02",
+    "title": "Regression: Expired JWTs accepted & lowercase bearer rejected",
+    "bug_report": "Since yesterday's auth refactor, expired JWT access tokens are still passing verification and clients sending lowercase 'bearer <token>' headers get 401.",
+    "expected_category": "regression",
+    "expected_component": "auth",
+    "expected_target_file": "src/auth/jwtVerifier.ts"
+  },
+  {
+    "id": "q-03",
+    "title": "Runtime Logic: Stripe refund adds instead of subtracting",
+    "bug_report": "When a Stripe charge.refunded webhook arrives, the order ledger balance increases instead of decreasing, and duplicate webhook deliveries apply twice.",
+    "expected_category": "runtime_logic",
+    "expected_component": "payments",
+    "expected_target_file": "src/payments/stripeWebhook.ts"
+  },
+  {
+    "id": "q-04",
+    "title": "UI/API: Double-clicking checkout submits duplicate orders",
+    "bug_report": "Customers on slow networks can double-click the Complete Checkout button and submit two concurrent orders before the UI finishes.",
+    "expected_category": "ui_api",
+    "expected_component": "ui-cart",
+    "expected_target_file": "src/components/CheckoutButton.tsx"
+  },
+  {
+    "id": "q-05",
+    "title": "Search: Searching 'usb-c' or '4k' returns nothing",
+    "bug_report": "Catalog search drops numbers and hyphens from user queries, so searching for 'usb-c hub' or '4k monitor' matches the wrong products and popular items appear at the bottom.",
+    "expected_category": "runtime_logic",
+    "expected_component": "search",
+    "expected_target_file": "src/search/catalogIndexer.ts"
+  },
+  {
+    "id": "q-06",
+    "title": "Config: Comma-separated CORS origins with spaces fail",
+    "bug_report": "Setting CORS_ORIGINS='https://shop.example.com, https://admin.example.com' breaks origin matching because spaces aren't trimmed, and PORT=0 falls back to 4000.",
+    "expected_category": "config_build",
+    "expected_component": "config",
+    "expected_target_file": "src/config/envLoader.ts"
+  }
+]

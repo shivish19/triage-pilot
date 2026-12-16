@@ -1,0 +1,152 @@
+[
+  {
+    "id": "eval-01",
+    "bug_report": "After the recent pricing refactor commit, applying a 15% promo code subtracts way more than the order subtotal and sales tax is calculated before the discount.",
+    "expected_category": "regression",
+    "expected": {
+      "severity": "high",
+      "component": "orders",
+      "target_file": "src/orders/orderCalculator.ts"
+    }
+  },
+  {
+    "id": "eval-02",
+    "bug_report": "Since yesterday's auth refactor commit, expired JWT access tokens still pass verifyAccessToken instead of throwing TokenExpiredError.",
+    "expected_category": "regression",
+    "expected": {
+      "severity": "critical",
+      "component": "auth",
+      "target_file": "src/auth/jwtVerifier.ts"
+    }
+  },
+  {
+    "id": "eval-03",
+    "bug_report": "After yesterday's auth refactor, extractBearerToken returns null for lowercase 'bearer <token>' Authorization headers even though HTTP schemes are case-insensitive.",
+    "expected_category": "regression",
+    "expected": {
+      "severity": "medium",
+      "component": "auth",
+      "target_file": "src/auth/jwtVerifier.ts"
+    }
+  },
+  {
+    "id": "eval-04",
+    "bug_report": "Revoked or expired user sessions remain valid indefinitely: isSessionActive ignores expiresAt and revokeUserSession fails to delete by sessionId.",
+    "expected_category": "runtime_logic",
+    "expected": {
+      "severity": "critical",
+      "component": "auth",
+      "target_file": "src/auth/sessionStore.ts"
+    }
+  },
+  {
+    "id": "eval-05",
+    "bug_report": "When a Stripe charge.refunded webhook arrives, handleChargeRefunded adds the refund amount to the order ledger balance instead of subtracting it and applies duplicate events twice.",
+    "expected_category": "runtime_logic",
+    "expected": {
+      "severity": "critical",
+      "component": "payments",
+      "target_file": "src/payments/stripeWebhook.ts"
+    }
+  },
+  {
+    "id": "eval-06",
+    "bug_report": "Stripe webhook signature verification fails in production whenever JSON key order or whitespace differs from raw request body bytes.",
+    "expected_category": "runtime_logic",
+    "expected": {
+      "severity": "high",
+      "component": "payments",
+      "target_file": "src/payments/stripeWebhook.ts"
+    }
+  },
+  {
+    "id": "eval-07",
+    "bug_report": "Payment retry queue backoff returns 0ms on first attempt and processRetryBatch skips every other pending job when splicing during iteration.",
+    "expected_category": "runtime_logic",
+    "expected": {
+      "severity": "medium",
+      "component": "payments",
+      "target_file": "src/payments/retryQueue.js"
+    }
+  },
+  {
+    "id": "eval-08",
+    "bug_report": "Order API route allows creating empty $0 orders and lets any user cancel an order that has already shipped without ownership validation.",
+    "expected_category": "ui_api",
+    "expected": {
+      "severity": "high",
+      "component": "orders",
+      "target_file": "src/orders/orderRoutes.ts"
+    }
+  },
+  {
+    "id": "eval-09",
+    "bug_report": "Customers on slow networks can double-click the Complete Checkout button and submit two concurrent orders before the UI disables.",
+    "expected_category": "ui_api",
+    "expected": {
+      "severity": "high",
+      "component": "ui-cart",
+      "target_file": "src/components/CheckoutButton.tsx"
+    }
+  },
+  {
+    "id": "eval-10",
+    "bug_report": "Since the recent ui-cart memoization change, CartDrawer displays a stale subtotal label that never updates after initial mount when quantities change.",
+    "expected_category": "regression",
+    "expected": {
+      "severity": "medium",
+      "component": "ui-cart",
+      "target_file": "src/components/CartDrawer.tsx"
+    }
+  },
+  {
+    "id": "eval-11",
+    "bug_report": "Minor cosmetic UI quirk in CartDrawer: clicking the minus button when an item quantity is 1 lets the displayed counter go to 0 or -1 instead of clamping.",
+    "expected_category": "ui_api",
+    "expected": {
+      "severity": "low",
+      "component": "ui-cart",
+      "target_file": "src/components/CartDrawer.tsx"
+    }
+  },
+  {
+    "id": "eval-12",
+    "bug_report": "Catalog search drops digits and hyphens from user queries, so searching for 'usb-c hub' or '4k monitor' matches nothing and popular items sort to the bottom.",
+    "expected_category": "runtime_logic",
+    "expected": {
+      "severity": "high",
+      "component": "search",
+      "target_file": "src/search/catalogIndexer.ts"
+    }
+  },
+  {
+    "id": "eval-13",
+    "bug_report": "Search API endpoint throws TypeError on array query params like ?q=a&q=b when calling trim() and treats minPrice=0 as 100 cents.",
+    "expected_category": "ui_api",
+    "expected": {
+      "severity": "high",
+      "component": "search",
+      "target_file": "src/search/searchController.js"
+    }
+  },
+  {
+    "id": "eval-14",
+    "bug_report": "Setting CORS_ORIGINS='https://shop.example.com, https://admin.example.com' breaks origin matching because spaces aren't trimmed, and PORT=0 falls back to 4000.",
+    "expected_category": "config_build",
+    "expected": {
+      "severity": "medium",
+      "component": "config",
+      "target_file": "src/config/envLoader.ts"
+    }
+  },
+  {
+    "id": "eval-15",
+    "bug_report": "Minor local test config quirk: setting RATE_LIMIT_MAX=0 in envLoader silently falls back to 100 instead of preserving 0.",
+    "expected_category": "config_build",
+    "expected": {
+      "severity": "low",
+      "component": "config",
+      "target_file": "src/config/envLoader.ts"
+    }
+  }
+]
